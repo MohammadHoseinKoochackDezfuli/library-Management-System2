@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<center>
+    <div style="border-radius: 10px;text-align: right;padding-right: 20px;padding-left: 20px;background-color: white;width: 300px;margin-top: 100px;padding-bottom: 10px;">
+        <br>
+        <h2 style="text-align: center">افزودن / ویرایش محصول</h2>
+        <span>عنوان کتاب</span>
+        <br>
+        <input id="i1" style="width: 100%;">
+        <br>
+        <br>
+        <span>توضیحات</span>
+        <br>
+        <input id="i2" type="text" style="width: 100%;">
+        <br>
+        <br>
+        <span>قیمت (تومان)</span>
+        <br>
+        <input id="i3" type="number" style="width: 100%;">
+        <br>
+        <br>
+        <span>تصویر کتاب</span>
+        <br>
+        <textarea id="i4" style="width: 100%;"></textarea>
+        <br>
+        <br>
+        <button onclick="saveProduct()" style="background-color: blue;width: 100%;height: 30px;color: white;border-radius: 5px;border: 0px;">ذخیره محصول</button>
+    </div>
+</center>
+<script src="/js/script.js"></script>
+<script>
+    fetch("http://localhost:8080/book/top10Book")
+        .then(res=>res.json())
+        .then(res=>{
+            console.log(res);
+            for(var i=0;i<res.length;i++)
+            {
+                convertToCard(res[i])
+            }
+        })
+    function convertToCard(book)
+    {
+        document.getElementById("new-box").innerHTML+='<div class="new-book"><img class="new-img" src="'+book.image+'" alt=""><br><span class="new-name">'+book.title+'</span><br><span class="new-price">'+book.price+'</span><br><button class="new-button">مشاهده جزئیات</button></div>"';
+    }
+    function deleteBook(id)
+    {
+        fetch("http://localhost:8080/book/deleteBook?id="+id)
+            .then(res=>
+            {
+                alert("success");
+                location.reload();
+            })
+    }
+    function saveProduct()
+    {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        deleteBook(id);
+        var title=document.getElementById("i1").value;
+        var description=document.getElementById("i2").value;
+        var price=document.getElementById("i3").value;
+        var image=document.getElementById("i4").value;
+        //alert("image address:"+image)
+        fetch("http://localhost:8080/book/save",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(
+                {
+                    title:title,
+                    description:description,
+                    price:price,
+                    image:image
+                }
+            )
+        }).then(response=>{alert("success")
+        location.replace("http://localhost:8080/productList");
+        })
+    }
+</script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    fetch("http://localhost:8080/book/list")
+        .then(res=>res.json())
+        .then(res=>{
+            console.log(res);
+            for(var i=0;i<res.length;i++)
+            {
+                if(res[i].id==id)
+                {
+                    set(res[i]);
+                }
+            }
+        })
+    function set(book)
+    {
+        document.getElementById("i1").value=book.title;
+        document.getElementById("i2").value=book.description;
+        document.getElementById("i3").value=book.price;
+        document.getElementById("i4").innerHTML=book.image;
+    }
+</script>
+</body>
+</html>

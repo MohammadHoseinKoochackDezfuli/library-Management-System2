@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <br>
+    <div class="t">همه کتاب ها</div>
+    <div class="box" id="new-box">
+<!--        <div class="new-book">-->
+<!--            <img class="new-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzgj4cotMA1clRWolF2K4XeAcus2OsaN99MA&s" alt="">-->
+<!--            <br>-->
+<!--            <span class="new-name">هری پاتر</span>-->
+<!--            <br>-->
+<!--            <span class="new-price price">1200000تومان</span>-->
+<!--            <br>-->
+<!--            <button class="new-button">مشاهده جزئیات</button>-->
+<!--        </div>-->
+    </div>
+    <script src="/js/script.js"></script>
+    <script>
+        function convertToCard(book)
+        {
+            var text=`<div class="new-book">
+            <img class="new-img" src="`+book.image+`" alt="">
+            <br>
+            <span class="new-name">`+book.title+`</span>
+            <br>
+            <span class="new-price price">`+book.price+`تومان</span>
+            <br>
+            <a href="http://localhost:8080/product?id=`+book.id+`"><button class="new-button">مشاهده جزئیات</button></a>
+        </div>`;
+            document.getElementById("new-box").innerHTML+=text;
+        }
+        fetch("http://localhost:8080/book/list")
+        .then(res=>res.json())
+        .then(res=>{
+            console.log(res)
+            for(var i=0;i<res.length;i++)
+            {
+                convertToCard(res[i]);
+            }
+        })
+    </script>
+</body>
+</html>

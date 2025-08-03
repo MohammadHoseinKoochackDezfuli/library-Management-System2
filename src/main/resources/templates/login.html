@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<center>
+    <div style="border-radius: 10px;text-align: right;padding-right: 20px;padding-left: 20px;background-color: white;width: 300px;margin-top: 100px;padding-bottom: 10px;">
+        <br>
+        <h2 style="text-align: center">ورود به حساب کاربری</h2>
+        <span>نام کاربری</span>
+        <br>
+        <input id="username" style="width: 100%;">
+        <br>
+        <br>
+        <span>رمز عبور</span>
+        <br>
+        <input id="password" type="password" style="width: 100%;">
+        <br>
+        <br>
+        <button style="background-color: blue;width: 100%;height: 30px;color: white;border-radius: 5px;border: 0px;" onclick="login();">ورود</button>
+        <p style="width: 100%;text-align: center;"><a href="http://localhost:8080/register">ثبت نام نکرده اید؟</a></p>
+    </div>
+</center>
+<script src="/js/script.js"></script>
+<script>
+    fetch("http://localhost:8080/book/top10Book")
+        .then(res=>res.json())
+        .then(res=>{
+            console.log(res);
+            for(var i=0;i<res.length;i++)
+            {
+                convertToCard(res[i])
+            }
+        })
+    function convertToCard(book)
+    {
+        document.getElementById("new-box").innerHTML+='<div class="new-book"><img class="new-img" src="'+book.image+'" alt=""><br><span class="new-name">'+book.title+'</span><br><span class="new-price">'+book.price+'</span><br><button class="new-button">مشاهده جزئیات</button></div>"';
+    }
+    function login()
+    {
+        var username=document.getElementById("username").value;
+        var password=document.getElementById("password").value;
+
+
+
+        const data = new URLSearchParams();
+        data.append('username', username);
+        data.append('password', password);
+
+        fetch('http://localhost:8080/user/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: data
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Login failed");
+                }
+                return response.json();
+            })
+            .then(userDto => {
+                if (userDto) {
+                    // ورود موفقیت‌آمیز
+                    console.log('User:', userDto);
+                    alert("success");
+                    // اینجا می‌توانید کارهای بعدی را انجام دهید
+                } else {
+                    // ورود ناموفق
+                    alert("نام کاربری یا رمز عبور اشتباه است");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("خطا در ورود");
+            });
+
+    }
+</script>
+</body>
+</html>

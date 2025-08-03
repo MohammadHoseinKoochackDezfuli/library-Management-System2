@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<center>
+    <div style="border-radius: 10px;text-align: right;padding-right: 20px;padding-left: 20px;background-color: white;width: 300px;padding-bottom: 10px;margin-top: 100px;">
+        <br>
+        <h2 style="text-align: center">ثبت نام کاربر جدید</h2>
+        <span>نام کاربری</span>
+        <br>
+        <input id="i1" style="width: 100%;">
+        <br>
+        <br>
+        <span>نام</span>
+        <br>
+        <input id="i2" style="width: 100%;">
+        <br>
+        <br>
+        <span>آدرس</span>
+        <br>
+        <input id="i3" style="width: 100%;">
+        <br>
+        <br>
+        <span>رمز عبور</span>
+        <br>
+        <input id="i4" type="password" style="width: 100%;">
+        <br>
+        <br>
+        <button onclick="saveUser()" style="background-color: green;width: 100%;height: 30px;color: white;border-radius: 5px;border: 0px;">ثبت نام</button>
+        <p style="width: 100%;text-align: center;"><a href="/login">قبلا ثبت نام کرده اید؟</a></p>
+    </div>
+</center>
+<script>
+    function saveUser()
+    {
+        var username=document.getElementById("i1").value;
+        var name=document.getElementById("i2").value;
+        var address=document.getElementById("i3").value;
+        var password=document.getElementById("i4").value;
+        const userSaveDto = {
+            username: username,
+            password: password,
+            name:name,
+            address:address
+            // اگر فیلدهای دیگری هم نیاز بود اینجا اضافه کن
+        };
+
+        fetch('http://localhost:8080/user/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(userSaveDto)
+        })
+            .then(response => response.json().then(data => ({
+                status: response.status,
+                body: data
+            })))
+            .then(({status, body}) => {
+                if (status === 200) {
+                    alert(body.message); // user registered successfully
+                    // اینجا می‌تونی کارهای بعدی رو انجام بدی مثل ریدایرکت
+                } else if (status === 409) {
+                    alert(body.message); // Username already exists
+                } else {
+                    alert("خطای ناشناخته: " + body.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("خطا در ثبت‌نام");
+            });
+
+    }
+</script>
+<script src="/js/script.js"></script>
+</body>
+</html>

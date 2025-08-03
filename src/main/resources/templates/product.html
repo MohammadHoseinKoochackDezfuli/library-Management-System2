@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8" />
+    <title>نمایش محصول</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<h1>جزئیات محصول</h1>
+<div id="loading">در حال بارگذاری...</div>
+<div id="error" class="error"></div>
+<div id="product" style="display:none;margin-right: 100px;">
+    <h2 id="title"></h2>
+    <h4 id="author"></h4>
+    <p id="description"></p>
+    <p><b>قیمت:</b> <span id="price"></span> تومان</p>
+    <img id="image" src="" alt="تصویر محصول" />
+</div>
+<script src="/js/script.js"></script>
+<script>
+    // تابع کمکی برای گرفتن query params از URL
+    function getQueryParam(param) {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(param);
+    }
+
+    const productId = getQueryParam('id');
+
+    if (!productId) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error').innerText = 'شناسه محصول در URL یافت نشد.';
+    } else {
+        const url = `http://localhost:8080/book/findById?id=`+productId;
+
+        fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('خطا در دریافت اطلاعات محصول');
+                }
+                return response.json();
+            })
+            .then(product => {
+                document.getElementById('loading').style.display = 'none';
+
+                document.getElementById('title').innerText = product.title;
+                document.getElementById('author').innerText = 'نویسنده: ' + product.author;
+                document.getElementById('description').innerText = product.description;
+                document.getElementById('price').innerText = product.price;
+                document.getElementById('image').src = product.image;
+                document.getElementById('image').alt = product.title;
+
+                document.getElementById('product').style.display = 'block';
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').innerText = error.message;
+            });
+    }
+</script>
+</body>
+</html>

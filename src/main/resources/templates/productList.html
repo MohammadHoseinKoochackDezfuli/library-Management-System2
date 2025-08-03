@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<center>
+<br>
+    <div style="max-width: 1000px;background-color: white;border-radius: 20px;padding: 10px;">
+        <h2 style="text-align: center;">مدیریت محصول جدید</h2>
+        <a href="http://localhost:8080/saveProduct"><button class="be-btn" style="background-color: green;">افزودن محصول جدید</button></a>
+        <table style="direction: rtl;" id="table">
+            <tr>
+                <th>ردیف</th>
+                <th>عنوان</th>
+                <th>قیمت</th>
+                <th>توضیحات</th>
+                <th>تصویر</th>
+                <th>عملیات</th>
+            </tr>
+<!--            <tr>-->
+<!--                <td>1</td>-->
+<!--                <td>هری پاتر</td>-->
+<!--                <td>120000</td>-->
+<!--                <td>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum neque ipsum deleniti debitis, velit, fugiat saepe nisi qui recusandae itaque repellat dolores non totam consectetur ea quibusdam? Nesciunt, commodi assumenda.</td>-->
+<!--                <td style="max-width: 10%;"><img style="width: 100%;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzgj4cotMA1clRWolF2K4XeAcus2OsaN99MA&s" alt=""></td>-->
+<!--                <td><button class="be-btn" style="background-color: blue;margin: 1px;">ویرایش</button><button class="be-btn" style="background-color: red;margin: 1px;">حذف</button></td>-->
+<!--            </tr>-->
+        </table>
+    </div>
+</center>
+<script src="/js/script.js"></script>
+<script>
+    function convertToCard(book)
+    {
+        // ساخت سطر جدید
+        const tr = document.createElement("tr");
+
+// ستون ۱: شماره
+        const td1 = document.createElement("td");
+        td1.textContent = book.id;
+        tr.appendChild(td1);
+
+// ستون ۲: نام کتاب
+        const td2 = document.createElement("td");
+        td2.textContent = book.title;
+        tr.appendChild(td2);
+
+// ستون ۳: قیمت
+        const td3 = document.createElement("td");
+        td3.textContent = book.price;
+        tr.appendChild(td3);
+
+// ستون ۴: توضیحات
+        const td4 = document.createElement("td");
+        td4.textContent =book.description;
+        tr.appendChild(td4);
+
+// ستون ۵: تصویر
+        const td5 = document.createElement("td");
+        td5.style.maxWidth = "10%";
+        const img = document.createElement("img");
+        img.style.width = "100%";
+        img.src =book.image;
+        img.alt = "";
+        td5.appendChild(img);
+        tr.appendChild(td5);
+
+// ستون ۶: دکمه‌ها
+        const td6 = document.createElement("td");
+        const btnEdit = document.createElement("button");
+        const abtnEdit = document.createElement("a");
+        btnEdit.className = "be-btn";
+        btnEdit.style.backgroundColor = "blue";
+        btnEdit.style.margin = "1px";
+        btnEdit.textContent = "ویرایش";
+        abtnEdit.href="http://localhost:8080/saveProduct?id="+book.id;
+        abtnEdit.appendChild(btnEdit);
+        td6.appendChild(abtnEdit);
+
+        const btnDelete = document.createElement("button");
+        btnDelete.className = "be-btn";
+        btnDelete.style.backgroundColor = "red";
+        btnDelete.style.margin = "1px";
+        btnDelete.textContent = "حذف";
+        btnDelete.onclick=function (){deleteBook(book.id);}
+        td6.appendChild(btnDelete);
+
+        tr.appendChild(td6);
+
+// حالا می‌توانید این tr را به یک جدول اضافه کنید:
+        document.getElementById("table").appendChild(tr);
+
+    }
+    fetch("http://localhost:8080/book/list")
+        .then(res=>res.json())
+        .then(res=>{
+            console.log(res)
+            for(var i=0;i<res.length;i++)
+            {
+                convertToCard(res[i]);
+            }
+        })
+    function deleteBook(id)
+    {
+        fetch("http://localhost:8080/book/deleteBook?id="+id)
+            .then(res=>
+            {
+                alert("success");
+                location.reload();
+            })
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+body{
+    background-color: rgb(240,240,240);
+    margin: 0px;
+    user-select: none;
+}
+.pf{
+    position: fixed;
+    padding: 10px;
+    width: 100%;
+    background-color: white;
+    height: 30px;
+}
+#pfu{
+    top: 0px;
+}
+#pfd{
+    bottom: 0px;
+    font-size: 30px;
+    padding-left: 0px;
+}
+#pfur{
+    width: 20%;
+}
+#pful{
+    width: 80%;
+}
+#pfures{
+    display: none;
+}
+.pfuresline{
+    width: 20px;
+    height: 3px;
+    margin: 5px;
+    background-color: black;
+}
+.pfubtn{
+    padding: 0px;
+    margin: 0px;
+    border: 0px;
+    width: 80px;
+    height: 40px;
+    padding-left: 0px;
+    padding-right: 0px;
+    margin-left: 0px;
+    margin-right: 0px;
+    background-color: transparent;
+    transition: 0.4s;
+}
+.pfubtn:hover{
+    background-color: red;
+}
+#pfuresmenu{
+    display: none;
+}
+.pfuresbtn{
+    width: 100%;
+}
+.t{
+    text-align: center;
+    font-size: 30px;
+}
+.box{
+    display: flex;
+    overflow: scroll;
+    direction: rtl;
+}
+.new-book{
+    width: 200px;
+    height: 250px;
+    background-color: white;
+    margin: 30px;
+    border-radius: 10px;
+    text-align: center;
+    direction: rtl;
+}
+.new-img{
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+    width: 200px;
+    height: 150px;
+}
+.new-price{
+    color: green;
+}
+.new-button{
+    border: 2px solid blue;
+    color: blue;
+    background-color: white;
+    border-radius: 3px;
+    padding: 4px;
+    transition: 0.3s;
+}
+.new-button:hover{
+    background-color: blue;
+    color: white;
+}
+.price{
+    color: green;
+}
+#buy-button{
+    background-color: green;
+}
+#buy-button:hover{
+    background-color: rgb(0,255,0);
+}
+.usertext{
+    margin-bottom: 20px;
+    border-radius: 10px;
+    padding: 10px;
+    width: 96.5%;
+    background-color: white;
+}
+@media only screen and (max-width:500px){
+    #pfd{
+        font-size: 25px;
+    }
+}
+@media only screen and (max-width:430px){
+    #pfd{
+        font-size: 20px;
+    }
+}
+@media only screen and (max-width:450px){
+    #pfur{
+        width: 40%;
+    }
+    #pful{
+        display: none;
+    }
+    #pfures{
+        width: 60%;
+        display: inline;
+    }
+    #pfuresmenu{
+        display: inline;
+    }
+}
+
+td,th{
+    border: 2px solid gray;
+    margin: 0px;
+    padding: 5px;
+}
+.be-btn{
+    color: white;
+    padding: 5px;
+    border: 0px;
+    border-radius: 5px;
+}
+@media only screen and (max-width:600px)
+{
+    body{
+        font-size: 10px;
+    }
+}
+@media only screen and (max-width:450px)
+{
+    body{
+        font-size: 7px;
+    }
+}
